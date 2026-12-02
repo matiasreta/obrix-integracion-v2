@@ -11,8 +11,7 @@
     "postinstall": "prisma generate",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "db:users": "tsx scripts/check-users.ts",
-    "db:backfill-busqueda": "tsx scripts/backfill-producto-busqueda.ts"
+    "db:users": "tsx scripts/check-users.ts"
   },
   "dependencies": {
     "@next-auth/prisma-adapter": "^1.0.7",

@@ -3,13 +3,10 @@ import { getServerSession } from "next-auth";
 import { resolveIdentity } from "./token";
 import {
   decideAccess,
-  ASISTENTE_ALLOWED_ROLES,
   CATALOGO_ALLOWED_ROLES,
   COTIZACIONES_ALLOWED_ROLES,
-  OFERTAS_ALLOWED_ROLES,
 } from "./access";
 import type { Role } from "./constants";
-import { getComercioByOwner } from "@/lib/services/comercio.service";
 
 export type AdminAccess =
   | { ok: true; userId?: string; role: Role }
@@ -17,10 +14,6 @@ export type AdminAccess =
 
 export type AuthenticatedAccess =
   | { ok: true; userId: string; role: Role }
-  | { ok: false; status: 401 | 403; error: string };
-
-export type ComercioAccess =
-  | { ok: true; userId: string; role: Role; comercioId: string }
   | { ok: false; status: 401 | 403; error: string };
 
 /**
@@ -52,30 +45,6 @@ export async function requireAdminApi(): Promise<AdminAccess> {
   if (!decision.ok) return decision;
 
   return { ok: true, userId: identity?.userId, role: decision.role };
-}
-
-export async function requireComercioApi(): Promise<ComercioAccess> {
-  const access = await requireAuthenticatedApi(OFERTAS_ALLOWED_ROLES);
-  if (!access.ok) return access;
-
-  const comercio = await getComercioByOwner(access.userId);
-
-  if (!comercio) {
-    return {
-      ok: false,
-      status: 403,
-      error: "El usuario no tiene un comercio asociado",
-    };
-  }
-  if (!comercio.activo) {
-    return { ok: false, status: 403, error: "Comercio inactivo" };
-  }
-
-  return { ...access, comercioId: comercio.id };
-}
-
-export async function requireAsistenteApi(): Promise<AuthenticatedAccess> {
-  return requireAuthenticatedApi(ASISTENTE_ALLOWED_ROLES);
 }
 
 export async function requireClienteApi(): Promise<AuthenticatedAccess> {

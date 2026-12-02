@@ -1,4 +1,6 @@
 import { requireComercioSession } from "@/lib/auth/requireComercio";
+import { sessionUser } from "@/lib/auth/sessionUser";
+import { PLAN_DEFAULT } from "@/lib/planes";
 import CommerceShell from "@/components/layout/comercio/CommerceShell";
 
 export default async function ComercioLayout({
@@ -6,11 +8,11 @@ export default async function ComercioLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { comercio } = await requireComercioSession();
+  const session = await requireComercioSession();
   return (
     <CommerceShell
-      comercioNombre={comercio.nombre}
-      planId={comercio.plan}
+      comercioNombre={sessionUser(session)?.name ?? "Mi comercio"}
+      planId={PLAN_DEFAULT}
     >
       {children}
     </CommerceShell>

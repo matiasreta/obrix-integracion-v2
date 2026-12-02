@@ -76,7 +76,7 @@ Notas importantes:
 ## Credenciales demo (seed)
 
 - Admin: `admin@obrix.local`
-- Comercio: `comercio@obrix.local`, `comercio2@obrix.local`, `comercio3@obrix.local`
+- Comercio: `comercio@obrix.local`
 - Cliente: `cliente@obrix.local`
 
 Contraseña: valor de `SEED_DEMO_PASSWORD` (por defecto `obrix1234`).
@@ -93,7 +93,6 @@ Contraseña: valor de `SEED_DEMO_PASSWORD` (por defecto `obrix1234`).
 | `npm run lint` | Lint con ESLint |
 | `npm run db:deploy` | `prisma migrate deploy` (migraciones versionadas) |
 | `npm run db:seed` | Sembrar datos demo |
-| `npm run db:backfill-busqueda` | Recalcular `Producto.busqueda` en la base |
 | `npm run db:users` | Listar usuarios (script de diagnóstico) |
 | `npx prisma generate` | Regenerar cliente Prisma (`src/generated/prisma`) |
 

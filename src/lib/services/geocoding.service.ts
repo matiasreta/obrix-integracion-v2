@@ -1,5 +1,3 @@
-import { Prisma } from "@/generated/prisma/client";
-
 export type DireccionComponentes = {
   calle: string;
   altura: string;
